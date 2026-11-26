@@ -1,4 +1,4 @@
-from tools.run import run_nmap
+from orchestra.tools.nmap import run_nmap
 
 def runner_tool(tool: str, target: str, tags: dict):
     match(tool):

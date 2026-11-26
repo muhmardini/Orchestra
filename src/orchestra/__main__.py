@@ -1,4 +1,5 @@
-from orchestra.cli import main
+from orchestra.cli import app
+import typer
 
 if __name__ == "__main__":
-    main()
+    app()
