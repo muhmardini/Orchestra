@@ -20,7 +20,7 @@ dev = [
 ]
 
 [project.scripts]
-orchestra = "orchestra.cli:app"
+orchestra = "/orchestra.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
