@@ -5,6 +5,7 @@ from orchestra.utils.create_dir import create_folder, fill_folder
 import concurrent.futures
 import typing
 from orchestra.config import User_Agent
+from orchestra.tools.runners import run_parallel
 
 class Tags(typing.TypedDict):
     token: typing.NotRequired[str]
@@ -14,16 +15,7 @@ class Tags(typing.TypedDict):
 #         case "nmap":
 #             run_nmap(target, tags)
             
-def automatic(target: str, options: list):
-    tools = []
-    if "nuclei" in options:
-        tools.append("nuclei")
-    if "b4pass" in options:
-        tools.append("b4pass")
-    if "astf" in options:
-        tools.append("java -jar astf.jar")
-    if "ruvexara" in options:
-        tools.append("ruvexara")
+def automatic(target: str, tools: list):
         
     fqdn = extractor(target) # a function to extract the FQDN so the file name bee {tool}-{fqdn}-scan.html for example nuclei-website-example.html
     output_dir = create_folder(fqdn)
@@ -43,7 +35,7 @@ def automatic(target: str, options: list):
             fill_folder(output_dir, tool, fqdn)
         if tool is "astf":
             cmd = ["java", "-jar", "astf.jar", "--target", str(target), "-f", "HTML", "-o", f"{tool}-{fqdn}-scan.html"]
-        subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
+        run_parallel(tools, cmd)
         
         
         

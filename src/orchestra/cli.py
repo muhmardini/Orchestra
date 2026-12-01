@@ -7,6 +7,7 @@ from orchestra.validators.validate_tools import validate_tool
 from orchestra.validators.validate_target import validate_target
 from orchestra.core import runner_tool
 from orchestra.utils.version import version_callback
+from orchestra.core import automatic
 
 
 
@@ -15,9 +16,24 @@ app = typer.Typer()
 @app.command()
 def main(
     ctx: typer.Context,
-    target: Annotated[str, typer.Argument(help="target you want to run the scan on")],    
+    target: Annotated[str, typer.Argument(help="target you want to run the scan on")],
+    nuclei: Annotated[bool, typer.Argument(help="use nuclei")] = True,
+    b4pass: Annotated[bool, typer.Argument(help="use b4pass")] = True,
+    astf: Annotated[bool, typer.Argument(help="use astf")] = True,
+    ruvexara: Annotated[bool, typer.Argument("-r", help="use ruvexara")] = False,  
 ):
-    return
+    if ctx.invoked_subcommand is not None:
+        return
+    tools = []
+    if nuclei:
+        tools.append("nuclei")
+    if b4pass:
+        tools.append("b4pass")
+    if astf:
+        tools.append("astf")
+    if ruvexara:
+        tools.append("ruvexara")
+    automatic(target, tools)
     
 
 @app.command()
